@@ -1,0 +1,21 @@
+name: Daily NBA Stats Update
+
+on:
+  schedule:
+    - cron: '0 12 * * *'   # Runs every day at 12:00 UTC
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests lxml
+      - run: python update_stats.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: team-stats
+          path: team_stats.csv
