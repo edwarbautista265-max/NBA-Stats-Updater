@@ -1,0 +1,19 @@
+name: Update NBA Stats
+
+on:
+  schedule:
+    - cron: '0 13 * * *'   # Runs daily at 1 PM UTC
+  workflow_dispatch:       # Lets you run it manually
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas lxml gspread google-auth
+      - name: Create credentials
+        run: echo '${{ secrets.GOOGLE_CREDENTIALS }}' > creds.json
+      - run: python update.py
